@@ -36,6 +36,7 @@ func TestInvalidParams(t *testing.T) {
 var validParams = []string{
 	`{"seller_id":"1", "host":"api-eu", "path":"auction/rtb/v2"}`,
 	`{"seller_id":"1", "host":"api-us", "path":"auction/rtb/v2"}`,
+	`{"seller_id":"1", "host":"api-us", "path":"auction/rtb/v2", "tag_id":"placement-1"}`,
 }
 
 var invalidParams = []string{
@@ -55,6 +56,8 @@ var invalidParams = []string{
 	`{"seller_id": []}`,
 	`{"seller_id": {}}`,
 	`{"host":""}`,
+	`{"seller_id":"1", "host":"api-us", "path":"auction/rtb/v2", "tag_id":""}`,
+	`{"seller_id":"1", "host":"api-us", "path":"auction/rtb/v2", "tag_id":1}`,
 	`{"host": 1}`,
 	`{"host": 1.2}`,
 	`{"host": null}`,

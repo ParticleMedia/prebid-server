@@ -18,6 +18,11 @@
             "type": "string",
             "minLength": 1,
             "description": "Seller Identifier"
+        },
+        "tag_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Placement tag sent as imp.tagid"
         }
     },
     "required": [
