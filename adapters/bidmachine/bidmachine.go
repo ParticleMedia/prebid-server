@@ -154,6 +154,16 @@ func (a *adapter) MakeBids(request *openrtb2.BidRequest, _ *adapters.RequestData
 		for _, bid := range seatBid.Bid {
 			thisBid := bid
 			bidType := GetMediaTypeForImp(bid.ImpID, request.Imp)
+			if bidType != UndefinedMediaType {
+				switch bid.MType {
+				case openrtb2.MarkupBanner:
+					bidType = openrtb_ext.BidTypeBanner
+				case openrtb2.MarkupVideo:
+					bidType = openrtb_ext.BidTypeVideo
+				case openrtb2.MarkupNative:
+					bidType = openrtb_ext.BidTypeNative
+				}
+			}
 			if bidType == UndefinedMediaType {
 				errs = append(errs, &errortypes.BadServerResponse{
 					Message: "ignoring bid id=" + bid.ID + ", request doesn't contain any valid impression with id=" + bid.ImpID,
@@ -218,6 +228,8 @@ func GetMediaTypeForImp(impID string, imps []openrtb2.Imp) openrtb_ext.BidType {
 		if imp.ID == impID {
 			if imp.Banner == nil && imp.Video != nil {
 				mediaType = openrtb_ext.BidTypeVideo
+			} else if imp.Banner == nil && imp.Video == nil && imp.Native != nil {
+				mediaType = openrtb_ext.BidTypeNative
 			}
 			return mediaType
 		}
