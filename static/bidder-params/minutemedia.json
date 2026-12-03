@@ -8,6 +8,11 @@
       "type": "string",
       "description": "The organization ID.",
       "minLength": 1
+    },
+    "tag_id": {
+      "type": "string",
+      "description": "Placement tag sent as imp.tagid",
+      "minLength": 1
     }
   },
   "required": ["org"]
