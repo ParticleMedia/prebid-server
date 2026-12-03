@@ -15,5 +15,5 @@
       "minLength": 1
     }
   },
-  "required": ["org"]
+  "required": ["org", "tag_id"]
 }
