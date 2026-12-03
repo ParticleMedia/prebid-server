@@ -41,6 +41,8 @@ func (a *adapter) MakeRequests(openRTBRequest *openrtb2.BidRequest, _ *adapters.
 		return nil, append(errs, fmt.Errorf("failed to extract org: %w", err))
 	}
 
+	setTagIDs(openRTBRequest.Imp)
+
 	openRTBRequestJSON, err := json.Marshal(openRTBRequest)
 	if err != nil {
 		return nil, append(errs, err)
@@ -118,6 +120,22 @@ func extractOrg(openRTBRequest *openrtb2.BidRequest) (string, error) {
 	}
 
 	return strings.TrimSpace(impExt.Org), nil
+}
+
+func setTagIDs(imps []openrtb2.Imp) {
+	for i := range imps {
+		var bidderExt adapters.ExtImpBidder
+		if err := jsonutil.Unmarshal(imps[i].Ext, &bidderExt); err != nil {
+			continue
+		}
+		var impExt openrtb_ext.ImpExtMinuteMedia
+		if err := jsonutil.Unmarshal(bidderExt.Bidder, &impExt); err != nil {
+			continue
+		}
+		if tagID := strings.TrimSpace(impExt.TagID); tagID != "" {
+			imps[i].TagID = tagID
+		}
+	}
 }
 
 func getMediaTypeForBid(bid openrtb2.Bid) (openrtb_ext.BidType, error) {

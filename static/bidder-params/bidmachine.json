@@ -28,6 +28,7 @@
     "required": [
         "host",
         "path",
-        "seller_id"
+        "seller_id",
+        "tag_id"
     ]
 }
