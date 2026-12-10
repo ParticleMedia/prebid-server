@@ -18,6 +18,7 @@ import (
 	"github.com/prebid/prebid-server/v3/macros"
 	"github.com/prebid/prebid-server/v3/openrtb_ext"
 	"github.com/prebid/prebid-server/v3/util/jsonutil"
+	"github.com/prebid/prebid-server/v3/util/ptrutil"
 )
 
 type adapter struct {
@@ -50,8 +51,11 @@ func (a *adapter) MakeRequests(request *openrtb2.BidRequest, _ *adapters.ExtraRe
 					})
 					continue
 				}
+				bannerCopy := *banner
+				bannerCopy.W = ptrutil.ToPtr(banner.Format[0].W)
+				bannerCopy.H = ptrutil.ToPtr(banner.Format[0].H)
+				impression.Banner = &bannerCopy
 			}
-
 		}
 
 		var bidderExt adapters.ExtImpBidder
