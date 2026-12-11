@@ -35,6 +35,14 @@ func (a *adapter) MakeRequests(request *openrtb2.BidRequest, _ *adapters.ExtraRe
 	result := make([]*adapters.RequestData, 0, len(impressions))
 	errs := make([]error, 0, len(impressions))
 
+	// BidMachine no-bids device.os "iPadOS"; send iPad traffic as "iOS".
+	device := request.Device
+	if device != nil && device.OS == "iPadOS" {
+		deviceCopy := *device
+		deviceCopy.OS = "iOS"
+		request.Device = &deviceCopy
+	}
+
 	for _, impression := range impressions {
 		if impression.Banner != nil {
 			banner := impression.Banner
@@ -107,6 +115,7 @@ func (a *adapter) MakeRequests(request *openrtb2.BidRequest, _ *adapters.ExtraRe
 	}
 
 	request.Imp = impressions
+	request.Device = device
 
 	return result, errs
 }
